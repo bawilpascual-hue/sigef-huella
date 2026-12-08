@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://telegram.org; style-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>SIGEF BAWIL · Autorizar</title>
+<link rel="stylesheet" href="estilo.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<div class="h">
+  <div class="e" id="negocio"></div>
+  <h1 id="titulo">Cargando…</h1>
+  <div class="s" id="quien"></div>
+  <div class="c oculto" id="doc"></div>
+  <div class="c oculto" id="zona">
+    <button class="b" id="huella" type="button">🔐 Aprobar con mi huella</button>
+    <div id="zpin" class="oculto">
+      <div class="s" id="pintexto">Tu PIN (el mismo de la caja):</div>
+      <input id="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="off">
+      <button class="b" id="conpin" type="button">Aprobar con mi PIN</button>
+    </div>
+    <button class="b b2" id="usarpin" type="button">Usar mi PIN</button>
+    <button class="b b2 rojo" id="negar" type="button">Negar</button>
+  </div>
+  <div class="c oculto" id="zact">
+    <button class="b" id="activar" type="button">🔐 Activar mi huella</button>
+  </div>
+  <div class="s" id="aviso"></div>
+  <p class="pie">Esta página no guarda nada: solo le pasa tu respuesta a la caja, que la revisa. Sirve una sola vez.</p>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
