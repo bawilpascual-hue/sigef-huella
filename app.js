@@ -89,7 +89,8 @@
       $('doc').textContent = p.texto || '';
       ver('doc', true); ver('zona', true);
       ver('huella', false); ver('usarpin', false);
-      if (!init) { verPin('Este Telegram no mandó sus datos (ábrelo desde el botón del mensaje en el teléfono).'); return; }
+      // Sin los datos de Telegram la caja no acepta nada de aquí: no se pide el PIN (que nadie lo escriba en un enlace falso)
+      if (!init) { terminar('Abre esto desde Telegram', 'Toca «🔐 Aprobar con huella» en el mensaje del bot, en tu teléfono, o usa «✍️ Abrir para autorizar».', 'mal'); return; }
       iniciarHuella(function (hay) {
         if (p.hu && hay && bm.isAccessGranted && bm.isBiometricTokenSaved) { ver('huella', true); ver('usarpin', true); }
         else verPin(p.hu ? 'La huella no está lista en este teléfono.' : 'No tienes la huella activada.');
